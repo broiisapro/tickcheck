@@ -15,6 +15,7 @@ All notable changes to this project. Versions follow [semantic versioning](https
 - Add the numbers of an undisturbed benchmark run
 - Say how to contribute, with a new check in five steps
 - Show how fast every check is, next to pandas
+- Add the pandas version to the steps for a new check
 
 ## 1.0.0 - 2026-12-23
 

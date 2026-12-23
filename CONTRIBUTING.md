@@ -147,7 +147,7 @@ Name every check that a change trips, or it looks like a false alarm in the scor
 marks["small_trades"] = sizes
 ```
 
-### 3. State the rule once more, in plain Python
+### 3. State the rule twice more
 
 A test makes up many small tables and compares what both engines find with this.
 
@@ -169,6 +169,23 @@ line inside `NAMES`, right after `NAMES = {`:
 
 ```text
     "small_trades",
+```
+
+The benchmark compares every check with the same rule in plain pandas, and a test makes sure that
+both find the same. In `benchmarks/pandas_versions.py`, add this function above the line
+`CHECKS: dict[str, Callable[[Loaded], pd.DataFrame]] = {`:
+
+```python
+def small_trades(data: Loaded) -> pd.DataFrame:
+    size = data.rows["size"]
+    return _found(data.rows, size < 1, size=size)
+```
+
+Then add this line inside `CHECKS`, right after `for function in (` in
+`benchmarks/pandas_versions.py`:
+
+```text
+        small_trades,
 ```
 
 ### 4. Write its page

@@ -1,7 +1,10 @@
 """The contributor files, and the walk through adding a check."""
 
 import importlib.util
+import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -64,23 +67,123 @@ def test_the_generator_in_the_guide_loads(tmp_path: Path) -> None:
     assert injector.name == "small_trades"
 
 
-@pytest.mark.parametrize(
-    ("path", "line"),
-    [
-        ("tests/tick/test_generated.py", "CASES = {"),
-        ("tests/core/test_synth.py", "NAMES = {"),
-        ("tickcheck/synth/inject_common.py", 'marks["outlier_prints"] = prices'),
-        ("README.md", "## Checks"),
-        ("docs/guide/streaming.md", "## What stays in memory"),
-        ("examples/trades_checks.yaml", "checks:"),
-        ("docs/_scores.py", "def main("),
-    ],
-)
-def test_the_places_the_guide_points_to_are_there(path: str, line: str) -> None:
-    lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+FENCE = r"\n\n(?P<fence>`{3,4})\w+\n(?P<body>.*?)^(?P=fence)$"
 
-    assert any(found.strip().startswith(line) for found in lines), line
-    assert f"`{path}`" in GUIDE or path.split("/")[-1] in GUIDE
+
+def after(sentence: str, steps: str) -> list[re.Match[str]]:
+    """Each block of code that follows a sentence of this shape."""
+    return list(re.finditer(sentence + FENCE, steps, re.MULTILINE | re.DOTALL))
+
+
+def change(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert text.count(old) == 1, f"{path.name}: {old!r}"
+    path.write_text(text.replace(old, new), encoding="utf-8")
+
+
+def follow_the_steps(clone: Path) -> None:
+    """Do to a copy of the repository what the five steps say, and nothing else."""
+    steps = GUIDE.split("## Add a check in five steps")[1]
+    applied: list[re.Match[str]] = []
+
+    def blocks(sentence: str) -> list[re.Match[str]]:
+        found = after(sentence, steps)
+        applied.extend(found)
+        return found
+
+    saved = blocks(r"Save this as `(?P<path>[^`]+)`:")
+    assert len(saved) == 3
+    for found in saved:
+        (clone / found["path"]).write_text(found["body"], encoding="utf-8")
+
+    for found in blocks(
+        r"In\s+`(?P<path>[^`]+)`, add this line, with the same indentation, below the line\s+"
+        r"`(?P<line>[^`]+)`:"
+    ):
+        path = clone / found["path"]
+        (indent,) = re.findall(rf"^( *){re.escape(found['line'])}$", path.read_text(), re.MULTILINE)
+        old = f"{indent}{found['line']}\n"
+        change(path, old, old + indent + found["body"])
+
+    # Code that goes above a line, and lines that go right after one.
+    for found in blocks(
+        r"In\s+`(?P<path>[^`]+)`, add this\s+function\s+above\s+the\s+line\s+`(?P<line>[^`]+)`:"
+    ):
+        line = f"\n{found['line']}\n"
+        change(clone / found["path"], line, f"\n\n{found['body']}\n{line}")
+    for found in blocks(
+        r"add this\s+line(?:\s+inside `\w+`)?(?:\s+inside it)?,\s+right after `(?P<line>[^`]+)`"
+        r"(?:\s+in\s+`(?P<path>[^`]+)`)?:",
+    ):
+        before = steps[: found.start()]
+        path = found["path"] or re.findall(r"`((?:tests|benchmarks)/[^`]+\.py)`", before)[-1]
+        line = f"{found['line']}\n"
+        change(clone / path, line, line + found["body"])
+
+    for found in blocks(
+        r'Add this row to the table under "(?P<title>[^"]+)" in `(?P<path>[^`]+)`:'
+    ):
+        path = clone / found["path"]
+        head, title, rest = path.read_text(encoding="utf-8").partition(f"\n## {found['title']}\n")
+        table = re.search(r"(?:^\|.*\n)+", rest, re.MULTILINE)
+        assert title, found["path"]
+        assert table, found["path"]
+        rest = rest[: table.end()] + found["body"] + rest[table.end() :]
+        path.write_text(head + title + rest, encoding="utf-8")
+
+    for found in blocks(r"Add this line at the end of `(?P<path>[^`]+)`:"):
+        path = clone / found["path"]
+        path.write_text(path.read_text().rstrip("\n") + "\n" + found["body"], encoding="utf-8")
+
+    # Every block of the steps is one of these edits, except the command that measures the check.
+    every = re.findall(r"^(`{3,4})(\w+)\n.*?^\1$", steps, re.MULTILINE | re.DOTALL)
+    assert len(applied) == len([language for _, language in every if language != "bash"])
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the benchmark needs macOS or Linux")
+@pytest.mark.skipif(
+    (ROOT / "tickcheck" / "checks" / "tick" / "small.py").exists(),
+    reason="the steps have been followed in this copy already",
+)
+def test_following_the_five_steps_gives_a_check_that_everything_accepts(tmp_path: Path) -> None:
+    clone = tmp_path / "tickcheck"
+    ignore = shutil.ignore_patterns(".git", ".venv", "site", "__pycache__", ".*_cache")
+    shutil.copytree(ROOT, clone, ignore=ignore)
+    follow_the_steps(clone)
+    env = os.environ | {"PYTHONPATH": str(clone), "NO_MKDOCS_2_WARNING": "1"}
+
+    def run(*arguments: str) -> str:
+        done = subprocess.run(
+            [sys.executable, *arguments],
+            cwd=clone,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=900,
+            check=False,
+        )
+        assert done.returncode == 0, done.stdout[-6000:] + done.stderr[-3000:]
+        return done.stdout
+
+    assert str(clone) in run("-c", "import tickcheck; print(tickcheck.__file__)")
+    assert "uv run python docs/_scores.py" in GUIDE
+    run("docs/_scores.py")
+    # The tests of one check at a time are left out for the checks that were there before. What
+    # remains are the new check's own, and every test that goes through all of them.
+    others = " and ".join(f"not {name}" for name in sorted(checks._own()))
+    run(
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests",
+        "--ignore=tests/release/test_contributing.py",
+        "--ignore=tests/test_streaming_equivalence.py",
+        "-k",
+        others,
+    )
+    run("benchmarks/run.py", "--rows", "20000", "--kinds", "trades", "--out", "measured.json")
 
 
 @pytest.mark.parametrize("name", ["CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"])
