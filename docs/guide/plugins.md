@@ -6,8 +6,7 @@ the checks that come with it.
 ## Try the example
 
 The repository has a small package with one check, `my_custom_check`, which finds trades that are
-too large. Install tickcheck first, as [the home page](../index.md#install) says: the example
-depends on it, and it isn't on the package index yet. Then, in the same environment:
+too large. In an environment with tickcheck, as [the home page](../index.md#install) sets one up:
 
 ```bash
 git clone https://github.com/broiisapro/tickcheck
@@ -83,7 +82,7 @@ Run the check on both engines, on data where you know which rows are wrong. The 
 `test_my_custom_check.py`. The DuckDB engine needs the `duckdb` extra:
 
 ```bash
-pip install "tickcheck[duckdb] @ git+https://github.com/broiisapro/tickcheck" pytest
+pip install "tickcheck[duckdb]" pytest
 pytest tickcheck/examples/custom_check_plugin
 ```
 

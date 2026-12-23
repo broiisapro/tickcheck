@@ -140,3 +140,30 @@ def test_the_readme_leads_to_the_guides(guide: str) -> None:
 
     assert address in section(README, "Documentation")
     assert (ROOT / "docs" / "guide" / f"{guide}.md").is_file()
+
+
+def test_the_limits_point_to_the_stream_for_data_in_chunks() -> None:
+    limits = section(README, "Limits")
+
+    assert "`Stream`" in limits
+    assert "https://broiisapro.github.io/tickcheck/guide/streaming/" in limits
+
+
+@pytest.mark.parametrize(
+    "page",
+    [README, *sorted((ROOT / "docs").rglob("*.md"))],
+    ids=lambda page: str(page.relative_to(ROOT)),
+)
+def test_no_page_still_speaks_of_the_time_before_the_first_release(page: Path) -> None:
+    # The README is also the page on the package index, so it can't say the package isn't there.
+    text = " ".join(page.read_text(encoding="utf-8").split())
+
+    for words in (
+        "git+https://github.com/broiisapro/tickcheck",
+        "not on PyPI",
+        "package index yet",
+        "Early development",
+        "Until the first release",
+        "checks are still being added",
+    ):
+        assert words not in text, words
