@@ -42,9 +42,10 @@ seconds have passed. The fastest run counts.
 ## How to read the numbers
 
 - The library isn't faster at everything. Comparing each row with the one before it, as
-  `monotonic_timestamps` and `price_jump` do, is one short pass, and pandas is as fast at that or
-  faster. The library gains most where there is more to work out: `outlier_prints`,
-  `duplicate_rows` and order books.
+  `monotonic_timestamps` and `price_jump` do, is one short pass, and pandas is faster at that than
+  both engines. It also beats DuckDB at `sequence_gaps`, `stale_quotes` and `missing_bars`. The
+  library gains most where there is more to work out: `duplicate_rows`, order books and, on Polars,
+  `outlier_prints`.
 - Polars and DuckDB use all cores, and pandas uses one for nearly everything. With fewer cores, or
   when other programs need them, the library loses more speed than pandas does.
 - DuckDB first copies the data into a table of its own, which is part of the time from the file.
@@ -53,4 +54,4 @@ seconds have passed. The fastest run counts.
   data it hardly reads anything. Data with errors everywhere takes longer.
 - `load_average` in the results is how many cores all programs wanted, before the run and at its
   end. On a computer with 10 cores, use the times only when it was below 5 before and below 20 after:
-  the run itself leaves it at 10 to 15. When another program started halfway, some times tripled.
+  the run itself leaves it at about 10. When another program started halfway, some times tripled.

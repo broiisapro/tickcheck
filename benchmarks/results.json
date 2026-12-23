@@ -1,0 +1,1027 @@
+{
+ "measured_at": "2026-12-23",
+ "machine": {
+  "processor": "Apple M5",
+  "architecture": "arm64",
+  "cores": 10,
+  "memory_gb": 32,
+  "system": "Darwin 27.3.0"
+ },
+ "load_average": {
+  "before": 4.7,
+  "after": 8.5
+ },
+ "versions": {
+  "python": "3.12.13",
+  "tickcheck": "1.0.0",
+  "polars": "2.2.0",
+  "duckdb": "2.0.1",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5"
+ },
+ "data": {
+  "seed": 1,
+  "sessions": "XNYS",
+  "rows": {
+   "trades": 9999996,
+   "quotes": 9998796,
+   "book_l2": 9999924,
+   "bars": 9999986
+  }
+ },
+ "same_findings": true,
+ "whole_runs": [
+  {
+   "kind": "trades",
+   "engine": "polars",
+   "checks": 7,
+   "rows": 9999996,
+   "seconds": 1.0517,
+   "rows_per_second": 9508186,
+   "peak_memory_bytes": 3017768960,
+   "runs": 3
+  },
+  {
+   "kind": "trades",
+   "engine": "duckdb",
+   "checks": 7,
+   "rows": 9999996,
+   "seconds": 3.8757,
+   "rows_per_second": 2580184,
+   "peak_memory_bytes": 3033169920,
+   "runs": 2
+  },
+  {
+   "kind": "trades",
+   "engine": "pandas",
+   "checks": 7,
+   "rows": 9999996,
+   "seconds": 4.7813,
+   "rows_per_second": 2091483,
+   "peak_memory_bytes": 4885348352,
+   "runs": 2
+  },
+  {
+   "kind": "quotes",
+   "engine": "polars",
+   "checks": 8,
+   "rows": 9998796,
+   "seconds": 1.0015,
+   "rows_per_second": 9983739,
+   "peak_memory_bytes": 3076554752,
+   "runs": 3
+  },
+  {
+   "kind": "quotes",
+   "engine": "duckdb",
+   "checks": 8,
+   "rows": 9998796,
+   "seconds": 1.8183,
+   "rows_per_second": 5499030,
+   "peak_memory_bytes": 2982199296,
+   "runs": 3
+  },
+  {
+   "kind": "quotes",
+   "engine": "pandas",
+   "checks": 8,
+   "rows": 9998796,
+   "seconds": 1.6598,
+   "rows_per_second": 6024015,
+   "peak_memory_bytes": 3262447616,
+   "runs": 3
+  },
+  {
+   "kind": "book_l2",
+   "engine": "polars",
+   "checks": 7,
+   "rows": 9999924,
+   "seconds": 0.7051,
+   "rows_per_second": 14182470,
+   "peak_memory_bytes": 2610053120,
+   "runs": 3
+  },
+  {
+   "kind": "book_l2",
+   "engine": "duckdb",
+   "checks": 7,
+   "rows": 9999924,
+   "seconds": 1.3469,
+   "rows_per_second": 7424569,
+   "peak_memory_bytes": 2569125888,
+   "runs": 3
+  },
+  {
+   "kind": "book_l2",
+   "engine": "pandas",
+   "checks": 7,
+   "rows": 9999924,
+   "seconds": 2.0333,
+   "rows_per_second": 4918076,
+   "peak_memory_bytes": 3035742208,
+   "runs": 2
+  },
+  {
+   "kind": "bars",
+   "engine": "polars",
+   "checks": 7,
+   "rows": 9999986,
+   "seconds": 0.9103,
+   "rows_per_second": 10984785,
+   "peak_memory_bytes": 2729213952,
+   "runs": 3
+  },
+  {
+   "kind": "bars",
+   "engine": "duckdb",
+   "checks": 7,
+   "rows": 9999986,
+   "seconds": 1.7672,
+   "rows_per_second": 5658558,
+   "peak_memory_bytes": 2719154176,
+   "runs": 3
+  },
+  {
+   "kind": "bars",
+   "engine": "pandas",
+   "checks": 7,
+   "rows": 9999986,
+   "seconds": 1.7894,
+   "rows_per_second": 5588324,
+   "peak_memory_bytes": 3158933504,
+   "runs": 3
+  }
+ ],
+ "checks": [
+  {
+   "kind": "trades",
+   "check": "duplicate_rows",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.2183,
+   "rows_per_second": 45801744,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "duplicate_rows",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.4718,
+   "rows_per_second": 21194914,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "duplicate_rows",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 1.7196,
+   "rows_per_second": 5815280,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "monotonic_timestamps",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.0778,
+   "rows_per_second": 128483251,
+   "runs": 6,
+   "found": 12
+  },
+  {
+   "kind": "trades",
+   "check": "monotonic_timestamps",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.1266,
+   "rows_per_second": 78984933,
+   "runs": 4,
+   "found": 12
+  },
+  {
+   "kind": "trades",
+   "check": "monotonic_timestamps",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 0.0485,
+   "rows_per_second": 206062094,
+   "runs": 10,
+   "found": 12
+  },
+  {
+   "kind": "trades",
+   "check": "nonpositive_values",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.0064,
+   "rows_per_second": 1568636911,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "nonpositive_values",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.0017,
+   "rows_per_second": 5760641777,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "nonpositive_values",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 0.0084,
+   "rows_per_second": 1187013593,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "out_of_session",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.0284,
+   "rows_per_second": 352111494,
+   "runs": 16,
+   "found": 8
+  },
+  {
+   "kind": "trades",
+   "check": "out_of_session",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.0831,
+   "rows_per_second": 120377515,
+   "runs": 6,
+   "found": 8
+  },
+  {
+   "kind": "trades",
+   "check": "out_of_session",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 0.0694,
+   "rows_per_second": 144133007,
+   "runs": 8,
+   "found": 8
+  },
+  {
+   "kind": "trades",
+   "check": "outlier_prints",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.3098,
+   "rows_per_second": 32275599,
+   "runs": 3,
+   "found": 7
+  },
+  {
+   "kind": "trades",
+   "check": "outlier_prints",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 1.662,
+   "rows_per_second": 6016780,
+   "runs": 3,
+   "found": 7
+  },
+  {
+   "kind": "trades",
+   "check": "outlier_prints",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 2.3942,
+   "rows_per_second": 4176769,
+   "runs": 3,
+   "found": 7
+  },
+  {
+   "kind": "trades",
+   "check": "sequence_gaps",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.1103,
+   "rows_per_second": 90627834,
+   "runs": 5,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "sequence_gaps",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.2092,
+   "rows_per_second": 47794655,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "sequence_gaps",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 0.1313,
+   "rows_per_second": 76171390,
+   "runs": 4,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "timestamp_resolution",
+   "engine": "polars",
+   "rows": 9999996,
+   "seconds": 0.0022,
+   "rows_per_second": 4635798119,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "timestamp_resolution",
+   "engine": "duckdb",
+   "rows": 9999996,
+   "seconds": 0.0014,
+   "rows_per_second": 7047630658,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "trades",
+   "check": "timestamp_resolution",
+   "engine": "pandas",
+   "rows": 9999996,
+   "seconds": 0.0052,
+   "rows_per_second": 1937404754,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "crossed_book",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.0088,
+   "rows_per_second": 1140682608,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "crossed_book",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.0093,
+   "rows_per_second": 1079443549,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "crossed_book",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.0121,
+   "rows_per_second": 826876387,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "duplicate_rows",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.1867,
+   "rows_per_second": 53555391,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "duplicate_rows",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.3925,
+   "rows_per_second": 25473585,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "duplicate_rows",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 1.0343,
+   "rows_per_second": 9667350,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "locked_book",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.0089,
+   "rows_per_second": 1128622597,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "locked_book",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.0089,
+   "rows_per_second": 1124344542,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "locked_book",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.0108,
+   "rows_per_second": 922731496,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "monotonic_timestamps",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.065,
+   "rows_per_second": 153817081,
+   "runs": 8,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "monotonic_timestamps",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.1135,
+   "rows_per_second": 88094407,
+   "runs": 5,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "monotonic_timestamps",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.0487,
+   "rows_per_second": 205285983,
+   "runs": 10,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "nonpositive_values",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.011,
+   "rows_per_second": 909212230,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "nonpositive_values",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.0019,
+   "rows_per_second": 5398917923,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "nonpositive_values",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.0134,
+   "rows_per_second": 743891174,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "sequence_gaps",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.0831,
+   "rows_per_second": 120266315,
+   "runs": 6,
+   "found": 12
+  },
+  {
+   "kind": "quotes",
+   "check": "sequence_gaps",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.1666,
+   "rows_per_second": 60028568,
+   "runs": 3,
+   "found": 12
+  },
+  {
+   "kind": "quotes",
+   "check": "sequence_gaps",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.134,
+   "rows_per_second": 74628138,
+   "runs": 4,
+   "found": 12
+  },
+  {
+   "kind": "quotes",
+   "check": "stale_quotes",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.106,
+   "rows_per_second": 94319070,
+   "runs": 5,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "stale_quotes",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.1994,
+   "rows_per_second": 50155879,
+   "runs": 3,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "stale_quotes",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.1341,
+   "rows_per_second": 74582676,
+   "runs": 4,
+   "found": 8
+  },
+  {
+   "kind": "quotes",
+   "check": "timestamp_resolution",
+   "engine": "polars",
+   "rows": 9998796,
+   "seconds": 0.0019,
+   "rows_per_second": 5174912943,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "timestamp_resolution",
+   "engine": "duckdb",
+   "rows": 9998796,
+   "seconds": 0.0013,
+   "rows_per_second": 7418192316,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "quotes",
+   "check": "timestamp_resolution",
+   "engine": "pandas",
+   "rows": 9998796,
+   "seconds": 0.0053,
+   "rows_per_second": 1873998530,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "crossed_book",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.1191,
+   "rows_per_second": 83994919,
+   "runs": 4,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "crossed_book",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.0392,
+   "rows_per_second": 255254479,
+   "runs": 13,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "crossed_book",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.4679,
+   "rows_per_second": 21371083,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "duplicate_rows",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.203,
+   "rows_per_second": 49253976,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "duplicate_rows",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.3491,
+   "rows_per_second": 28647338,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "duplicate_rows",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.5782,
+   "rows_per_second": 17295931,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "locked_book",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.1113,
+   "rows_per_second": 89852026,
+   "runs": 5,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "locked_book",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.0378,
+   "rows_per_second": 264743197,
+   "runs": 14,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "locked_book",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.4619,
+   "rows_per_second": 21648291,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "monotonic_timestamps",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.0704,
+   "rows_per_second": 142081122,
+   "runs": 7,
+   "found": 8
+  },
+  {
+   "kind": "book_l2",
+   "check": "monotonic_timestamps",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.1138,
+   "rows_per_second": 87874853,
+   "runs": 5,
+   "found": 8
+  },
+  {
+   "kind": "book_l2",
+   "check": "monotonic_timestamps",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.0549,
+   "rows_per_second": 182163603,
+   "runs": 9,
+   "found": 8
+  },
+  {
+   "kind": "book_l2",
+   "check": "nonpositive_values",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.0057,
+   "rows_per_second": 1744654598,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "nonpositive_values",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.0017,
+   "rows_per_second": 6026773530,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "nonpositive_values",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.0105,
+   "rows_per_second": 956533817,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "sequence_gaps",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.094,
+   "rows_per_second": 106337438,
+   "runs": 6,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "sequence_gaps",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.1709,
+   "rows_per_second": 58529089,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "sequence_gaps",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.1414,
+   "rows_per_second": 70715715,
+   "runs": 4,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "timestamp_resolution",
+   "engine": "polars",
+   "rows": 9999924,
+   "seconds": 0.002,
+   "rows_per_second": 4976220442,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "timestamp_resolution",
+   "engine": "duckdb",
+   "rows": 9999924,
+   "seconds": 0.0014,
+   "rows_per_second": 7356715111,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "book_l2",
+   "check": "timestamp_resolution",
+   "engine": "pandas",
+   "rows": 9999924,
+   "seconds": 0.0051,
+   "rows_per_second": 1960160609,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "duplicate_rows",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.17,
+   "rows_per_second": 58814884,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "duplicate_rows",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.3171,
+   "rows_per_second": 31537883,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "duplicate_rows",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 1.0873,
+   "rows_per_second": 9197140,
+   "runs": 3,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "missing_bars",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.2371,
+   "rows_per_second": 42182168,
+   "runs": 3,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "missing_bars",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.4338,
+   "rows_per_second": 23050106,
+   "runs": 3,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "missing_bars",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.3305,
+   "rows_per_second": 30255755,
+   "runs": 3,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "monotonic_timestamps",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.0866,
+   "rows_per_second": 115500677,
+   "runs": 6,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "monotonic_timestamps",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.1476,
+   "rows_per_second": 67770078,
+   "runs": 3,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "monotonic_timestamps",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.0474,
+   "rows_per_second": 211145937,
+   "runs": 11,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "nonpositive_values",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.0111,
+   "rows_per_second": 897691727,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "nonpositive_values",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.0016,
+   "rows_per_second": 6317940704,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "nonpositive_values",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.0126,
+   "rows_per_second": 792329134,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "ohlc_consistency",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.0135,
+   "rows_per_second": 740433438,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "ohlc_consistency",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.0198,
+   "rows_per_second": 504629274,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "ohlc_consistency",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.027,
+   "rows_per_second": 369902897,
+   "runs": 18,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "price_jump",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.0941,
+   "rows_per_second": 106259896,
+   "runs": 6,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "price_jump",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.1505,
+   "rows_per_second": 66457840,
+   "runs": 4,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "price_jump",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.0777,
+   "rows_per_second": 128666485,
+   "runs": 7,
+   "found": 8
+  },
+  {
+   "kind": "bars",
+   "check": "timestamp_resolution",
+   "engine": "polars",
+   "rows": 9999986,
+   "seconds": 0.0019,
+   "rows_per_second": 5218178080,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "timestamp_resolution",
+   "engine": "duckdb",
+   "rows": 9999986,
+   "seconds": 0.0013,
+   "rows_per_second": 7880985917,
+   "runs": 20,
+   "found": 4
+  },
+  {
+   "kind": "bars",
+   "check": "timestamp_resolution",
+   "engine": "pandas",
+   "rows": 9999986,
+   "seconds": 0.0049,
+   "rows_per_second": 2025911856,
+   "runs": 20,
+   "found": 4
+  }
+ ]
+}
