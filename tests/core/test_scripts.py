@@ -161,7 +161,8 @@ def with_commands(monkeypatch: pytest.MonkeyPatch) -> None:
     """Lets `python` and `tickcheck` be the ones that run this test."""
     scripts = Path(sys.prefix) / ("Scripts" if sys.platform == "win32" else "bin")
     here = str(scripts)
-    monkeypatch.setenv("PATH", here + os.pathsep + os.environ["PATH"])
+    key = next((name for name in os.environ if name.upper() == "PATH"), "PATH")
+    monkeypatch.setenv(key, f"{here}{os.pathsep}{os.environ[key]}")
 
 
 @pytest.mark.usefixtures("with_commands")
