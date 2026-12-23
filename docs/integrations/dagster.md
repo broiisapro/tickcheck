@@ -5,7 +5,7 @@ Run a config as [asset checks](https://docs.dagster.io/guides/test/asset-checks)
 `dagster` extra:
 
 ```bash
-pip install "tickcheck[dagster] @ git+https://github.com/broiisapro/tickcheck"
+pip install "tickcheck[dagster]"
 ```
 
 ## Example
