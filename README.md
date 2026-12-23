@@ -179,4 +179,6 @@ uv sync --frozen --all-extras
 uv run pytest -q -n auto
 ```
 
+To help, see [contributing](https://github.com/broiisapro/tickcheck/blob/main/CONTRIBUTING.md).
+
 [MIT licence](https://github.com/broiisapro/tickcheck/blob/main/LICENSE).
