@@ -4,7 +4,7 @@ Use tickcheck's checks inside a [Pandera](https://pandera.readthedocs.io) schema
 the rules you already have. It needs the `pandera` extra:
 
 ```bash
-pip install "tickcheck[pandera] @ git+https://github.com/broiisapro/tickcheck"
+pip install "tickcheck[pandera]"
 ```
 
 ## Example
