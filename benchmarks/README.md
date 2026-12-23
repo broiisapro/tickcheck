@@ -7,7 +7,7 @@ uv run python benchmarks/run.py --rows 10000000 --out benchmarks/results.json
 ```
 
 It needs the `duckdb` extra, macOS or Linux, about 8 GB of free memory and a few minutes in which
-the computer does nothing else. `--kinds trades` measures only one kind of data. The numbers of the
+the computer does little else. `--kinds trades` measures only one kind of data. The numbers of the
 last run are in [`results.json`](results.json).
 
 ## What is measured
@@ -41,9 +41,15 @@ seconds have passed. The fastest run counts.
 
 ## How to read the numbers
 
-- Polars and DuckDB use all cores, and pandas uses one. On fewer cores the difference is smaller.
+- The library isn't faster at everything. Comparing each row with the one before it, as
+  `monotonic_timestamps` and `price_jump` do, is one short pass, and pandas is as fast at that or
+  faster. The library gains most where there is more to work out: `outlier_prints`,
+  `duplicate_rows` and order books.
+- Polars and DuckDB use all cores, and pandas uses one for nearly everything. With fewer cores, or
+  when other programs need them, the library loses more speed than pandas does.
+- DuckDB first copies the data into a table of its own, which is part of the time from the file.
 - DuckDB keeps the lowest and highest value of every block of rows. A check such as
   `nonpositive_values` skips the blocks that can't have a violation, so with few errors in the
   data it hardly reads anything. Data with errors everywhere takes longer.
-- `busy_cores_before` in the results says how many cores other programs wanted when the run began.
-  Times are only worth comparing when that is close to 0.
+- `busy_cores_before` in the results is how many cores other programs wanted when the run began.
+  Times are only worth comparing when that is small.
