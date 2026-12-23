@@ -4,6 +4,7 @@ import re
 import tomllib
 from collections.abc import Hashable, Mapping
 from datetime import date
+from difflib import get_close_matches
 from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -126,14 +127,32 @@ def load_config(source: "Config | Mapping[str, Any] | str | Path") -> Config:
     return _validate(_read(path), str(path))
 
 
-def explain(error: ValidationError) -> list[str]:
+def explain(
+    error: ValidationError,
+    model: type[BaseModel],
+    values: Mapping[str, Any],
+) -> list[str]:
     """One line for each mistake, naming the key and where it is."""
     lines = []
     for item in error.errors():
         *parents, last = [str(part) for part in item["loc"]] or [""]
         where = f" in {'.'.join(parents)}" if parents else ""
         if item["type"] == "extra_forbidden":
-            lines.append(f"unknown key {last!r}{where}")
+            fields = model.model_fields if not parents else {}
+            if model is Config:
+                if len(parents) == 2 and parents[0] == "checks":
+                    fields = CheckConfig.model_fields
+                elif parents == ["sessions"]:
+                    sessions = values.get("sessions")
+                    form = (
+                        CalendarSessions
+                        if isinstance(sessions, Mapping) and "calendar" in sessions
+                        else CustomSessions
+                    )
+                    fields = form.model_fields
+            close = get_close_matches(last, sorted(fields), n=1)
+            hint = f". Did you mean {close[0]!r}?" if close else ""
+            lines.append(f"unknown key {last!r}{where}{hint}")
         elif item["type"] == "missing":
             lines.append(f"missing key {last!r}{where}")
         else:
@@ -147,7 +166,9 @@ def _validate(values: Mapping[str, Any], name: str) -> Config:
     try:
         return Config.model_validate(values)
     except ValidationError as error:
-        raise ConfigError("\n".join(f"{name}: {line}" for line in explain(error))) from error
+        raise ConfigError(
+            "\n".join(f"{name}: {line}" for line in explain(error, Config, values))
+        ) from error
 
 
 def _read(path: Path) -> Mapping[str, Any]:
