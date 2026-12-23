@@ -41,7 +41,7 @@ For pipeline tools, each needing the extra of the same name:
 
 | Command | Options |
 |---|---|
-| `tickcheck run` | `--config`, `--backend`, `--json`, `--html` |
+| `tickcheck run` | `--config`, `--backend`, `--json`, `--html`, `--samples` |
 | `tickcheck profile` | `--config`, `--kind`, `--sessions` |
 | `tickcheck explain` | none |
 
