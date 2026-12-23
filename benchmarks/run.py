@@ -193,7 +193,7 @@ def machine() -> dict[str, Any]:
 
 
 def summary(
-    rows: dict[Kind, int], measured: dict[Kind, dict[str, Measured]], load: float
+    rows: dict[Kind, int], measured: dict[Kind, dict[str, Measured]], load_before: float
 ) -> dict[str, Any]:
     checks, whole = [], []
     for kind, engines in measured.items():
@@ -229,7 +229,7 @@ def summary(
     return {
         "measured_at": datetime.now(UTC).strftime("%Y-%m-%d"),
         "machine": machine(),
-        "busy_cores_before": round(load, 1),
+        "load_average": {"before": round(load_before, 1), "after": round(os.getloadavg()[0], 1)},
         "versions": {
             "python": platform.python_version(),
             "tickcheck": tickcheck.__version__,
@@ -264,6 +264,7 @@ def table(results: dict[str, Any]) -> str:
         f"{computer['processor']}, {computer['cores']} cores, {computer['memory_gb']} GB, "
         f"{computer['system']}",
         ", ".join(f"{name} {number}" for name, number in versions.items()),
+        "Load average {before} before and {after} after".format(**results["load_average"]),
     ]
     return "\n".join(lines)
 

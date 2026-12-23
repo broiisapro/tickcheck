@@ -51,5 +51,6 @@ seconds have passed. The fastest run counts.
 - DuckDB keeps the lowest and highest value of every block of rows. A check such as
   `nonpositive_values` skips the blocks that can't have a violation, so with few errors in the
   data it hardly reads anything. Data with errors everywhere takes longer.
-- `busy_cores_before` in the results is how many cores other programs wanted when the run began.
-  Times are only worth comparing when that is small.
+- `load_average` in the results is how many cores all programs wanted, before the run and at its
+  end. On a computer with 10 cores, use the times only when it was below 5 before and below 20 after:
+  the run itself leaves it at 10 to 15. When another program started halfway, some times tripled.
