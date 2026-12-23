@@ -156,6 +156,7 @@ uv run python examples/coinbase_candles.py    # three days of candles from Coinb
 - [In a pipeline](https://broiisapro.github.io/tickcheck/guide/pipelines/),
   [data in chunks](https://broiisapro.github.io/tickcheck/guide/streaming/) and
   [your own checks](https://broiisapro.github.io/tickcheck/guide/plugins/)
+- [Speed](https://broiisapro.github.io/tickcheck/benchmarks/), measured against pandas
 - [Architecture](https://broiisapro.github.io/tickcheck/architecture/)
 - [Public API and versions](https://broiisapro.github.io/tickcheck/api/)
 

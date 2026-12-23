@@ -44,6 +44,9 @@ def build(folder: Path) -> str:
 def copy(tmp_path: Path) -> Path:
     shutil.copy(ROOT / "mkdocs.yml", tmp_path)
     shutil.copytree(ROOT / "docs", tmp_path / "docs", ignore=shutil.ignore_patterns("__pycache__"))
+    # The benchmark page is filled from this file.
+    (tmp_path / "benchmarks").mkdir()
+    shutil.copy(ROOT / "benchmarks" / "results.json", tmp_path / "benchmarks")
     return tmp_path
 
 
