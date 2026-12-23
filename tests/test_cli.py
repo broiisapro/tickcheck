@@ -1,5 +1,6 @@
 """The `tickcheck` command: what it prints, what it writes, and its exit codes."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -73,7 +74,7 @@ def test_exit_code_2_for_everything_that_can_not_be_used(
 ) -> None:
     result = call("run", *arguments)
     assert result.exit_code == 2
-    assert message.lower() in result.stderr.lower().replace("\", "/")
+    assert message.lower() in result.stderr.lower().replace(os.sep, "/")
 
 
 @pytest.mark.usefixtures("folder")
