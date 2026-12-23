@@ -36,8 +36,8 @@ from tickcheck.synth import generate
 ENGINES = ("polars", "duckdb", "pandas")
 PACKAGES = ("polars", "duckdb", "pandas", "numpy")
 SEED = 1
-MOST_RUNS, LONG_ENOUGH = 3, 5.0
-"""Each measurement is repeated this often, but not again after this many seconds."""
+TOO_LONG = 5.0
+"""After this many seconds a measurement isn't repeated again."""
 
 
 @dataclass(frozen=True)
@@ -54,7 +54,7 @@ class Measured:
     whole: Timed
     """All checks, from the file to the findings."""
     peak_bytes: int
-    """The most memory the process had used by the end of the first whole run."""
+    """The most memory the process had used by the end of the first whole run, which isn't timed."""
     checks: dict[str, Timed]
     """Each check alone, on data that is already in memory."""
     found: dict[str, pl.DataFrame]
@@ -64,8 +64,11 @@ class Measured:
 
 
 def timed(work: Callable[[], Any]) -> tuple[Timed, Any]:
+    """Three runs, up to 20 of something that takes only moments, and fewer of something slow."""
     seconds: list[float] = []
-    while len(seconds) < MOST_RUNS and sum(seconds) < LONG_ENOUGH:
+    while sum(seconds) < TOO_LONG and (
+        len(seconds) < 3 or (len(seconds) < 20 and sum(seconds) < 0.5)
+    ):
         result = None  # So that two results are never in memory at once
         start = time.perf_counter()
         result = work()
@@ -86,12 +89,9 @@ def measure(engine: str, kind: Kind, path: Path, warm_up: Path) -> Measured:
     """Run in a new process, so that no engine profits from memory or threads of another."""
     work = _pandas if engine == "pandas" else _library
     work(engine, kind, warm_up)  # Imports, thread pools and calendars are not what is compared.
-    first = time.perf_counter()
     work(engine, kind, path)
-    first = time.perf_counter() - first
     peak = peak_memory()
     whole, _ = timed(lambda: work(engine, kind, path))
-    whole = Timed(min(first, whole.seconds), whole.runs + 1)
     found, checks = {}, {}
     if engine == "pandas":
         from pandas_versions import CHECKS, load
@@ -277,7 +277,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
     load = os.getloadavg()[0]
     if load > (os.cpu_count() or 1) / 4:
-        print(f"This computer is busy ({load:.0f} cores wanted), so the times will be too long.")
+        print(f"Other programs want {load:.0f} cores, so the times will be too long.")
     rows: dict[Kind, int] = {}
     measured: dict[Kind, dict[str, Measured]] = {}
     wrong: list[str] = []
