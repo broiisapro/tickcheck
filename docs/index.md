@@ -4,19 +4,16 @@ tickcheck finds errors in market data: trades, quotes, order books and bars. Eac
 written definition, reports the rows that break it, and is meant to give the same answer on
 [Polars](https://pola.rs) and on [DuckDB](https://duckdb.org). It never changes your data.
 
-!!! warning "Early development"
-
-    tickcheck is not on PyPI yet, and checks are still being added. The
-    [checks page](checks/index.md) lists the ones that work today.
+The [checks page](checks/index.md) lists what it looks for.
 
 ## Install
 
-tickcheck needs Python 3.11 or newer. Until the first release, install it from GitHub:
+tickcheck needs Python 3.11 or newer:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install "git+https://github.com/broiisapro/tickcheck"
+pip install tickcheck
 ```
 
 On Windows, the second line is `.venv\Scripts\activate`.
@@ -24,7 +21,7 @@ On Windows, the second line is `.venv\Scripts\activate`.
 To run checks on DuckDB as well, install the extra:
 
 ```bash
-pip install "tickcheck[duckdb] @ git+https://github.com/broiisapro/tickcheck"
+pip install "tickcheck[duckdb]"
 ```
 
 ## Quick start

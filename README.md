@@ -6,16 +6,14 @@ definition. Every check runs identically on [Polars](https://pola.rs) and
 [DuckDB](https://duckdb.org), is tested against injected errors with known ground truth, and reports
 results as text, JSON, HTML or a failing pytest assertion. It never changes your data.
 
-**Early development:** tickcheck is not on PyPI yet, and its interface can still change.
-
 ## Install
 
-tickcheck needs Python 3.11 or newer. Until the first release, install it from GitHub:
+tickcheck needs Python 3.11 or newer:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install "git+https://github.com/broiisapro/tickcheck"
+pip install tickcheck
 ```
 
 On Windows, the second line is `.venv\Scripts\activate`.
@@ -23,7 +21,7 @@ On Windows, the second line is `.venv\Scripts\activate`.
 To run checks on DuckDB as well, install the extra:
 
 ```bash
-pip install "tickcheck[duckdb] @ git+https://github.com/broiisapro/tickcheck"
+pip install "tickcheck[duckdb]"
 ```
 
 ## Example
@@ -163,7 +161,9 @@ uv run python examples/coinbase_candles.py    # three days of candles from Coinb
 
 ## Limits
 
-- A run looks at a whole file or table at once. It doesn't follow a live feed.
+- `tickcheck.run` and the command line look at a whole file or table at once. For data that arrives
+  in chunks, use [`Stream`](https://broiisapro.github.io/tickcheck/guide/streaming/). tickcheck
+  doesn't connect to a live feed itself.
 - An order book has to be given as full snapshots, not as single updates.
 - A check finds what its definition says. Data that passes can still be wrong.
 - The defaults are a starting point. Try them on your own data before you act on what they find.
@@ -178,5 +178,7 @@ cd tickcheck
 uv sync --frozen --all-extras
 uv run pytest -q -n auto
 ```
+
+To help, see [contributing](https://github.com/broiisapro/tickcheck/blob/main/CONTRIBUTING.md).
 
 [MIT licence](https://github.com/broiisapro/tickcheck/blob/main/LICENSE).

@@ -1,0 +1,25 @@
+name: Bug report
+description: A check finds the wrong rows, or something doesn't work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: The smallest data and config that show it. Please don't paste data you may not share.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: tickcheck, Python and your system, and whether you used Polars or DuckDB.
+    validations:
+      required: true

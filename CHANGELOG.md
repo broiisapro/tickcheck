@@ -2,7 +2,7 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.0.0 - 2026-12-23
 
 ### Added
 
@@ -48,6 +48,8 @@ All notable changes to this project. Versions follow [semantic versioning](https
 - Write lengths of time in seconds, and keep rows and symbols on one line
 - Write long lengths of time in days, hours and minutes
 - Write the gaps between quotes like other lengths of time
+- Report a check with a broken lookback instead of stopping the stream
+- Treat every error inside a check as the result of that check
 
 ### Faster
 
@@ -76,5 +78,9 @@ All notable changes to this project. Versions follow [semantic versioning](https
 - Name the kinds of lookback as in the code
 - Add the stream to the public API
 - Add guides for pipelines, data in chunks and your own checks
+- Say what the tests of the example plugin need
 - Say how to test a check of your own
 - Sequence gaps keeps one row of each channel between chunks
+- Say which settings keep all rows in a stream, and point the limits to it
+- Install from the package index, and drop the notes about an unreleased library
+- Install the Dagster and Pandera extras from PyPI
