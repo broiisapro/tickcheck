@@ -43,7 +43,8 @@ seconds have passed. The fastest run counts.
 
 - The library isn't faster at everything. Comparing each row with the one before it, as
   `monotonic_timestamps` and `price_jump` do, is one short pass, and pandas is faster at that than
-  both engines. It also beats DuckDB at `sequence_gaps`, `stale_quotes` and `missing_bars`. The
+  both engines. It also beats DuckDB at `missing_bars`, `out_of_session`, `sequence_gaps` and
+  `stale_quotes`. The
   library gains most where there is more to work out: `duplicate_rows`, order books and, on Polars,
   `outlier_prints`.
 - Polars and DuckDB use all cores, and pandas uses one for nearly everything. With fewer cores, or
