@@ -1,7 +1,7 @@
 """The words the whole library shares: kinds, columns, units and errors."""
 
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from types import MappingProxyType
 from typing import Final, Literal, get_args
 
