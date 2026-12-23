@@ -19,6 +19,7 @@ from tickcheck.checks import get_check
 from tickcheck.config import load_config
 from tickcheck.model import Backend, Kind, TickcheckError
 from tickcheck.profile import suggest
+from tickcheck.report import MAX_SAMPLES
 from tickcheck.runner import run
 
 app = typer.Typer(
@@ -71,6 +72,7 @@ def run_command(
     html_out: Annotated[
         Path | None, typer.Option("--html", help="Also write the report as HTML to this file.")
     ] = None,
+    samples: Annotated[int, typer.Option(min=0, max=MAX_SAMPLES, help="Samples per check.")] = 5,
 ) -> None:
     """Check data files.
 
@@ -79,7 +81,7 @@ def run_command(
     """
     with _exit_2_on_mistakes():
         report = run(data, config, backend=backend)
-        typer.echo(report.to_text(), nl=False)
+        typer.echo(report.to_text(samples=samples), nl=False)
         if json_out is not None:
             json_out.write_text(report.to_json(), encoding="utf-8")
         if html_out is not None:
