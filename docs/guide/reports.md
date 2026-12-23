@@ -65,6 +65,10 @@ If an empty or unusable file should stop your pipeline, look at the report as we
 `--backend duckdb` runs the checks on DuckDB. `--html report.html` also writes the report as a page,
 and `--json report.json` as JSON.
 
+`--samples N` sets how many violations per check are shown in the text output
+(default 5, from 0 to 20). `--samples 0` shows only the line for each check.
+It does not change the JSON or HTML report.
+
 ## Reports
 
 The HTML report is one file. It runs no script and loads nothing, so you can mail it or keep it with
