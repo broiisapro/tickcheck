@@ -6,16 +6,14 @@ definition. Every check runs identically on [Polars](https://pola.rs) and
 [DuckDB](https://duckdb.org), is tested against injected errors with known ground truth, and reports
 results as text, JSON, HTML or a failing pytest assertion. It never changes your data.
 
-**Early development:** tickcheck is not on PyPI yet, and its interface can still change.
-
 ## Install
 
-tickcheck needs Python 3.11 or newer. Until the first release, install it from GitHub:
+tickcheck needs Python 3.11 or newer:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install "git+https://github.com/broiisapro/tickcheck"
+pip install tickcheck
 ```
 
 On Windows, the second line is `.venv\Scripts\activate`.
@@ -23,7 +21,7 @@ On Windows, the second line is `.venv\Scripts\activate`.
 To run checks on DuckDB as well, install the extra:
 
 ```bash
-pip install "tickcheck[duckdb] @ git+https://github.com/broiisapro/tickcheck"
+pip install "tickcheck[duckdb]"
 ```
 
 ## Example
