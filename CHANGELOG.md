@@ -2,6 +2,20 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- Measure every check against plain pandas
+- Record how busy the computer was before and after a benchmark
+
+### Documentation
+
+- Say what the benchmark measures and how to read it
+- Add the numbers of an undisturbed benchmark run
+- Say how to contribute, with a new check in five steps
+- Show how fast every check is, next to pandas
+
 ## 1.0.0 - 2026-12-23
 
 ### Added
@@ -81,6 +95,6 @@ All notable changes to this project. Versions follow [semantic versioning](https
 - Say what the tests of the example plugin need
 - Say how to test a check of your own
 - Sequence gaps keeps one row of each channel between chunks
+- Install the Dagster and Pandera extras from PyPI
 - Say which settings keep all rows in a stream, and point the limits to it
 - Install from the package index, and drop the notes about an unreleased library
-- Install the Dagster and Pandera extras from PyPI
