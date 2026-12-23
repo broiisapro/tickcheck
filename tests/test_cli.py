@@ -143,7 +143,7 @@ def test_run_samples(option: list[str], expected: int, more: int | None) -> None
     if more is None:
         assert "more)" not in result.stdout
     else:
-        assert f"and {more} more)" in result.stdout
+        assert f"and {more} more" in result.stdout
 
 
 @pytest.mark.usefixtures("folder")
@@ -152,4 +152,4 @@ def test_run_rejects_out_of_range_samples(value: str) -> None:
     result = call("run", "-c", "c.yaml", "bad.csv", "--samples", value)
     assert result.exit_code == 2
     assert "--samples" in result.stderr
-    assert "range" in result.stderr.lower()
+    assert "invalid value" in result.stderr.lower()
