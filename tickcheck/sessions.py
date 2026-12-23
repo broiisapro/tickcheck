@@ -208,7 +208,7 @@ def _from_hours(config: CustomSessions, start: date, end: date) -> list[tuple[in
 
 
 def _date(ts_ns: int) -> date:
-    return datetime.fromtimestamp(ts_ns // 10**9, UTC).date()
+    return date(1970, 1, 1) + timedelta(days=ts_ns // _DAY)
 
 
 def _midnight(day: date) -> int:
