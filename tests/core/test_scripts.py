@@ -172,7 +172,8 @@ def test_verify_prints_pass_and_fail(
 ) -> None:
     folder = tmp_path / "with a space"
     folder.mkdir()
-    lines = verify.data_lines(kind, 60_000, folder, run="")
+    run = "uv run --no-sync" if sys.platform == "win32" else ""
+    lines = verify.data_lines(kind, 60_000, folder, run=run)
     assert verify.report(lines, SCRIPTS.parent)
     out = capsys.readouterr().out
     assert (out.count("PASS "), out.count("FAIL ")) == (5, 0)
