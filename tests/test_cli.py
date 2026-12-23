@@ -73,7 +73,7 @@ def test_exit_code_2_for_everything_that_can_not_be_used(
 ) -> None:
     result = call("run", *arguments)
     assert result.exit_code == 2
-    assert message.lower() in result.stderr.lower()
+    assert message.lower() in result.stderr.lower().replace("\", "/")
 
 
 @pytest.mark.usefixtures("folder")
