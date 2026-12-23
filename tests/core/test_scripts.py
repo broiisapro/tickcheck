@@ -159,7 +159,8 @@ def test_files_that_cannot_be_compared(files: dict[str, Path], tmp_path: Path) -
 @pytest.fixture
 def with_commands(monkeypatch: pytest.MonkeyPatch) -> None:
     """Lets `python` and `tickcheck` be the ones that run this test."""
-    here = str(Path(sys.executable).parent)
+    scripts = Path(sys.prefix) / ("Scripts" if sys.platform == "win32" else "bin")
+    here = str(scripts)
     monkeypatch.setenv("PATH", here + os.pathsep + os.environ["PATH"])
 
 
