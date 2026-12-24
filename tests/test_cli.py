@@ -135,3 +135,33 @@ def test_the_installed_command() -> None:
     command = Path(sys.executable).with_name("tickcheck")
     done = subprocess.run([command, "--version"], capture_output=True, text=True, check=False)
     assert (done.returncode, done.stdout.strip()) == (0, tickcheck.__version__)
+
+
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize(
+    ("option", "expected", "more"),
+    [
+        ([], 5, 2),
+        (["--samples", "0"], 0, None),
+        (["--samples", "2"], 2, 5),
+        (["--samples", "20"], 7, None),
+    ],
+)
+def test_run_samples(option: list[str], expected: int, more: int | None) -> None:
+    Path("many.csv").write_text(HEADER + "2026-03-09T13:30:01Z,B,0,10\n" * 7)
+    result = call("run", "-c", "c.yaml", "many.csv", *option)
+    assert result.exit_code == 1
+    assert result.stdout.count("price is 0.0") == expected
+    if more is None:
+        assert "more)" not in result.stdout
+    else:
+        assert f"and {more} more" in result.stdout
+
+
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize("value", ["-1", "21"])
+def test_run_rejects_out_of_range_samples(value: str) -> None:
+    result = call("run", "-c", "c.yaml", "bad.csv", "--samples", value)
+    assert result.exit_code == 2
+    assert "--samples" in result.stderr
+    assert "invalid value" in result.stderr.lower()
