@@ -144,12 +144,9 @@ def explain(
                     fields = CheckConfig.model_fields
                 elif parents == ["sessions"]:
                     sessions = values.get("sessions")
-                    form = (
-                        CalendarSessions
-                        if isinstance(sessions, Mapping) and "calendar" in sessions
-                        else CustomSessions
-                    )
-                    fields = form.model_fields
+                    fields = CalendarSessions.model_fields
+                    if not (isinstance(sessions, Mapping) and "calendar" in sessions):
+                        fields = fields | CustomSessions.model_fields
             close = get_close_matches(last, sorted(fields), n=1)
             hint = f". Did you mean {close[0]!r}?" if close else ""
             lines.append(f"unknown key {last!r}{where}{hint}")

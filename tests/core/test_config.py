@@ -143,6 +143,10 @@ def test_missing_and_undecodable_files(tmp_path: Path) -> None:
             {"kind": "trades", "sessions": {"calendar": "XNYS", "calendr": "XNYS"}},
             "unknown key 'calendr' in sessions. Did you mean 'calendar'?",
         ),
+        (
+            {"kind": "trades", "sessions": {"calendr": "XNYS"}},
+            "unknown key 'calendr' in sessions. Did you mean 'calendar'?",
+        ),
     ],
 )
 def test_unknown_key_suggests_a_field(config: dict, expected: str) -> None:
