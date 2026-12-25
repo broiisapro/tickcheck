@@ -152,5 +152,5 @@ except tickcheck.ConfigError as error:
 ```
 
 ```text
-config: unknown key 'cheks'
+config: unknown key 'cheks'. Did you mean 'checks'?
 ```

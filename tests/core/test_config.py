@@ -6,6 +6,7 @@ import pytest
 
 from tickcheck.config import Config, load_config
 from tickcheck.model import ConfigError
+from tickcheck.runner import plan
 
 YAML = """
 kind: trades
@@ -128,3 +129,41 @@ def test_missing_and_undecodable_files(tmp_path: Path) -> None:
     bad.write_bytes(b"kind: \xff\xfe")
     with pytest.raises(ConfigError, match="UTF-8"):
         load_config(bad)
+
+
+@pytest.mark.parametrize(
+    ("config", "expected"),
+    [
+        ({"kind": "trades", "kindd": "quotes"}, "Did you mean 'kind'?"),
+        (
+            {"kind": "trades", "checks": {"outlier_prints": {"severty": "warn"}}},
+            "unknown key 'severty' in checks.outlier_prints. Did you mean 'severity'?",
+        ),
+        (
+            {"kind": "trades", "sessions": {"calendar": "XNYS", "calendr": "XNYS"}},
+            "unknown key 'calendr' in sessions. Did you mean 'calendar'?",
+        ),
+        (
+            {"kind": "trades", "sessions": {"calendr": "XNYS"}},
+            "unknown key 'calendr' in sessions. Did you mean 'calendar'?",
+        ),
+    ],
+)
+def test_unknown_key_suggests_a_field(config: dict, expected: str) -> None:
+    with pytest.raises(ConfigError) as caught:
+        load_config(config)
+    assert expected in str(caught.value)
+
+
+def test_unknown_check_parameter_suggests_a_field() -> None:
+    with pytest.raises(ConfigError) as caught:
+        plan({"kind": "trades", "checks": {"outlier_prints": {"params": {"windw": 10}}}})
+    assert "checks.outlier_prints.params: unknown key 'windw'. Did you mean 'window'?" in str(
+        caught.value
+    )
+
+
+def test_unknown_key_without_a_close_field_has_no_hint() -> None:
+    with pytest.raises(ConfigError) as caught:
+        load_config({"kind": "trades", "zzzzzz": 1})
+    assert str(caught.value) == "config: unknown key 'zzzzzz'"
