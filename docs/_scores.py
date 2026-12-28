@@ -193,7 +193,7 @@ def main(argv: Sequence[str] | None = None, root: Path = ROOT) -> int:
         return 0
     stale = [p for p, text in wanted.items() if p.read_text(encoding="utf-8") != text]
     for path in stale:
-        print(f"out of date: {path.relative_to(root)}", file=sys.stderr)
+        print(f"out of date: {path.relative_to(root).as_posix()}", file=sys.stderr)
     if stale:
         print("Write them again with: uv run python docs/_scores.py", file=sys.stderr)
     return 1 if stale else 0

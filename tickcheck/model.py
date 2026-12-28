@@ -1,7 +1,7 @@
 """The words the whole library shares: kinds, columns, units and errors."""
 
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from types import MappingProxyType
 from typing import Final, Literal, get_args
 
@@ -79,4 +79,5 @@ class DataError(TickcheckError):
 def format_ts(ts_ns: int) -> str:
     """Nanoseconds since 1970 UTC as ISO 8601 text, with all nine decimals."""
     seconds, nanos = divmod(ts_ns, 10**9)
-    return f"{datetime.fromtimestamp(seconds, UTC):%Y-%m-%dT%H:%M:%S}.{nanos:09d}Z"
+    when = datetime(1970, 1, 1, tzinfo=UTC) + timedelta(seconds=seconds)
+    return f"{when:%Y-%m-%dT%H:%M:%S}.{nanos:09d}Z"

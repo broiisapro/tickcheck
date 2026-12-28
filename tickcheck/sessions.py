@@ -11,7 +11,7 @@ reported by a check and doesn't end the run.
 from bisect import bisect_right
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from functools import cached_property
 from typing import TYPE_CHECKING, Final
 from zoneinfo import ZoneInfo
@@ -208,7 +208,7 @@ def _from_hours(config: CustomSessions, start: date, end: date) -> list[tuple[in
 
 
 def _date(ts_ns: int) -> date:
-    return datetime.fromtimestamp(ts_ns // 10**9, UTC).date()
+    return date(1970, 1, 1) + timedelta(days=ts_ns // _DAY)
 
 
 def _midnight(day: date) -> int:

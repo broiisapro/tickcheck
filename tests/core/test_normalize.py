@@ -1,6 +1,7 @@
 """Both backends turn the same input into the same table."""
 
 import math
+import sys
 from collections.abc import Iterator
 from datetime import date
 from decimal import Decimal
@@ -222,7 +223,19 @@ def test_input_order_survives_many_row_groups(
     assert (got["row"] == got["seq"]).all()
 
 
-@pytest.mark.parametrize("name", ["it's [1].parquet", "day=8 {a}.parquet", "ünï?.parquet"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "it's [1].parquet",
+        "day=8 {a}.parquet",
+        pytest.param(
+            "ünï?.parquet",
+            marks=pytest.mark.skipif(
+                sys.platform == "win32", reason="? is not valid in a Windows file name"
+            ),
+        ),
+    ],
+)
 def test_odd_file_names(con: duckdb.DuckDBPyConnection, tmp_path: Path, name: str) -> None:
     trades(price=[9.0]).write_parquet(tmp_path / name)
     trades(price=[1.0]).write_parquet(tmp_path / "it's 1.parquet")

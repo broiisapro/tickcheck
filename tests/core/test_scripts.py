@@ -159,8 +159,10 @@ def test_files_that_cannot_be_compared(files: dict[str, Path], tmp_path: Path) -
 @pytest.fixture
 def with_commands(monkeypatch: pytest.MonkeyPatch) -> None:
     """Lets `python` and `tickcheck` be the ones that run this test."""
-    here = str(Path(sys.executable).parent)
-    monkeypatch.setenv("PATH", here + os.pathsep + os.environ["PATH"])
+    scripts = Path(sys.prefix) / ("Scripts" if sys.platform == "win32" else "bin")
+    here = str(scripts)
+    key = next((name for name in os.environ if name.upper() == "PATH"), "PATH")
+    monkeypatch.setenv(key, f"{here}{os.pathsep}{os.environ[key]}")
 
 
 @pytest.mark.usefixtures("with_commands")
@@ -170,7 +172,8 @@ def test_verify_prints_pass_and_fail(
 ) -> None:
     folder = tmp_path / "with a space"
     folder.mkdir()
-    lines = verify.data_lines(kind, 60_000, folder, run="")
+    run = "uv run --no-sync" if sys.platform == "win32" else ""
+    lines = verify.data_lines(kind, 60_000, folder, run=run)
     assert verify.report(lines, SCRIPTS.parent)
     out = capsys.readouterr().out
     assert (out.count("PASS "), out.count("FAIL ")) == (5, 0)

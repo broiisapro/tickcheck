@@ -83,6 +83,8 @@ def data_lines(kind: str, rows: int, out: Path, run: str = RUN) -> list[Line]:
 
 
 def quoted(path: Path) -> str:
+    if sys.platform == "win32":
+        return f'"{path.as_posix()}"'
     return shlex.quote(str(path))
 
 
